@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta
+      name="description"
+      content="ARGO reconstructs an orchard row from a field video into a simulation-ready scene whose trees bend under load and grow through the season."
+    />
+    <meta name="author" content="Ruiming Du, Yiyuan Lin, Rundong Luo, Yuekun Dai, Kaiwen Sheng, Tian Qiu, Daoyuan Jin, Yu Jiang" />
+    <meta property="og:title" content="ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos" />
+    <meta
+      property="og:description"
+      content="ARGO reconstructs an orchard row from a field video into a simulation-ready scene whose trees bend under load and grow through the season."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://perrydoremi.github.io/ARGO/" />
+    <meta property="og:image" content="https://perrydoremi.github.io/ARGO/assets/video/argo_showcase_poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="citation_title" content="ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos" />
+    <meta name="citation_author" content="Du, Ruiming" />
+    <meta name="citation_author" content="Lin, Yiyuan" />
+    <meta name="citation_author" content="Luo, Rundong" />
+    <meta name="citation_author" content="Dai, Yuekun" />
+    <meta name="citation_author" content="Sheng, Kaiwen" />
+    <meta name="citation_author" content="Qiu, Tian" />
+    <meta name="citation_author" content="Jin, Daoyuan" />
+    <meta name="citation_author" content="Jiang, Yu" />
+    <meta name="citation_publication_date" content="2026" />
+    <title>ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;family=Noto+Sans:wght@400..800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/data/site-data.js" defer></script>
+    <script src="assets/data/models.js" defer></script>
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="ARGO home"
+        ><img src="assets/icon.svg" width="28" height="28" alt="" />ARGO<span class="wordmark-dot">.</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a class="nav-wide" href="#abstract">Abstract</a><a href="#reconstructions">Reconstruction</a
+        ><a href="#ltreesim">Physics &amp; growth</a><a href="#method">Method</a
+        ><a class="nav-wide" href="#bibtex">BibTeX</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <h1 id="hero-title">AR<span>GO</span></h1>
+        <h2 class="hero-subtitle">
+          <span><u>A</u>gentic <u>R</u>econstruction of Physics-Grounded</span>
+          <span><u>G</u>rowing <u>O</u>rchards from Videos</span>
+        </h2>
+        <div class="paper-authors" aria-label="Authors">
+          <span>Ruiming Du<sup>1</sup></span>
+          <span>Yiyuan Lin<sup>1</sup></span>
+          <span>Rundong Luo<sup>1</sup></span>
+          <span>Yuekun Dai<sup>2</sup></span>
+          <span>Kaiwen Sheng<sup>3</sup></span>
+          <span>Tian Qiu<sup>1</sup></span>
+          <span>Daoyuan Jin<sup>1</sup></span>
+          <span>Yu Jiang<sup>1</sup></span>
+        </div>
+        <p class="paper-affiliations">
+          <span><sup>1</sup> Cornell University</span>
+          <span><sup>2</sup> Nanyang Technological University</span>
+          <span><sup>3</sup> Stanford University</span>
+        </p>
+        <p class="hero-description">
+          ARGO builds the dormant orchard from the video and grows it into any stage with our physics- and
+          biology-grounded procedural tree model.
+        </p>
+        <div class="hero-links">
+          <a class="button primary" href="#reconstructions">Reconstruction results <span aria-hidden="true">↗</span></a
+          ><a class="button secondary" href="#ltreesim"><span aria-hidden="true">▷</span> Physics and growth</a>
+          <span class="button secondary coming-soon" aria-disabled="true">
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H5v20h14V7Zm0 0v5h5M8 12h8m-8 4h8" /></svg>
+            arXiv <span class="coming-soon-label">coming soon</span>
+          </span>
+          <span class="button secondary coming-soon" aria-disabled="true">
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" /></svg>
+            Code <span class="coming-soon-label">coming soon</span>
+          </span>
+        </div>
+
+        <figure class="showcase" id="showcase">
+          <video
+            id="showcase-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/video/argo_showcase_poster.jpg"
+            aria-label="ARGO showcase video: the input video, the reconstructed scene, and the orchard through the season"
+          >
+            <source src="assets/video/argo_showcase_1080p.mp4" type="video/mp4" />
+          </video>
+        </figure>
+
+        <div class="teaser" id="teaser">
+          <div class="teaser-reconstruction" id="teaser-reconstruction">
+            <figure class="input-panel" id="teaser-input">
+              <figcaption class="step-title">
+                <span class="step-number">01</span
+                ><span>Input video<small>One drive along an orchard row · dormant season</small></span>
+              </figcaption>
+              <div class="input-image">
+                <video
+                  id="teaser-input-video"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  poster="assets/teaser/input.jpg"
+                  aria-label="Input video of an apple orchard row in the dormant season"
+                >
+                  <source src="assets/teaser/input.mp4" type="video/mp4" />
+                </video>
+                <span class="image-tag">Input</span>
+              </div>
+            </figure>
+            <div
+              class="teaser-divider"
+              id="teaser-divider"
+              role="separator"
+              tabindex="0"
+              aria-label="Resize input video and scene"
+              aria-orientation="vertical"
+              aria-controls="teaser-input teaser-scene"
+              aria-valuemin="16"
+              aria-valuemax="36"
+              aria-valuenow="24"
+              title="Drag to resize · Arrow keys to adjust · Double-click to reset"
+            ></div>
+            <figure class="scene-panel" id="teaser-scene">
+              <figcaption class="step-title">
+                <span class="step-number">02</span
+                ><span>Simulation-ready scene, at any stage</span>
+              </figcaption>
+              <div class="simulation-source">
+                <span class="simulation-source-label">Dormant, as reconstructed</span>
+                <span class="simulation-source-vs" aria-hidden="true">↔</span>
+                <div id="teaser-stages" class="segmented" role="group" aria-label="Stage shown right of the divider"></div>
+                <span class="gravity-label" title="Grown by L-TreeSim from the reconstructed trees">
+                  <svg class="gravity-icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <path d="M14 24V10" /><path d="M14 16c-5 0-7-3-7-7 5 0 7 3 7 7Z" /><path d="M14 13c0-5 2-8 7-8 0 5-2 8-7 8Z" />
+                  </svg>
+                  Grown by L-TreeSim
+                </span>
+              </div>
+              <div class="compare" id="teaser-compare" style="--split: 46%">
+                <video
+                  id="teaser-stage-video"
+                  class="compare-base"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  poster="assets/teaser/harvest.jpg"
+                  aria-label="The scene at the selected stage, from the camera of the video"
+                ></video>
+                <div class="compare-reveal">
+                  <video
+                    id="teaser-dormant-video"
+                    muted
+                    playsinline
+                    loop
+                    preload="metadata"
+                    poster="assets/teaser/dormant.jpg"
+                    aria-label="The dormant scene as reconstructed, from the camera of the video"
+                  >
+                    <source src="assets/teaser/dormant.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="slider-labels" aria-hidden="true"><span>Dormant</span><span id="teaser-stage-label">Harvest</span></div>
+                <span class="slider-seam" aria-hidden="true"><span>‹ ›</span></span>
+                <input
+                  id="teaser-range"
+                  class="compare-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="46"
+                  aria-label="Reveal the dormant scene over the grown scene"
+                />
+              </div>
+              <div class="simulation-controls" aria-label="Playback">
+                <button id="teaser-play" type="button" aria-label="Play"><span aria-hidden="true">▶</span></button>
+                <button id="teaser-restart" type="button" aria-label="Restart" title="Restart"><span aria-hidden="true">↻</span></button>
+                <span class="simulation-status"><span class="simulation-dot" aria-hidden="true"></span><span id="teaser-state">Paused</span></span>
+                <input id="teaser-time" type="range" min="0" max="8" step="0.0333333" value="0" aria-label="Time in the video" />
+                <output id="teaser-clock" for="teaser-time">0.0 / 8.0 s</output>
+              </div>
+              <div class="slider-caption">
+                <span>The rows behind the reconstructed row are trees that are randomly arranged for visualization.</span>
+                <button id="teaser-motion" class="text-button" type="button" aria-pressed="true">Pause divider</button>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="abstract-section section-wrap" id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>
+          Autonomous orchard robotics is bottlenecked by crop seasonality and complex branch geometry and topology that
+          evolve as plants grow. Real-to-sim digital twins promise a repeatable year-round testbed, yet existing
+          pipelines primarily target structured indoor environments and struggle to recover intricate orchard geometry.
+          To serve as a viable substitute for field trials, an orchard digital twin must jointly capture thin,
+          self-occluding branch geometry, biomaterial physics under contact and load, and phenological growth across
+          the season. However, no existing approach reconstructs observed trees from field data to drive both physical
+          interaction and seasonal evolution. We present <strong>ARGO</strong> (<strong><u>A</u></strong>gentic
+          <strong><u>R</u></strong>econstruction of Physics-Grounded <strong><u>G</u></strong>rowing
+          <strong><u>O</u></strong>rchards), an agentic real-to-sim framework that reconstructs an orchard row from
+          field video into a simulation-ready scene. ARGO couples vision-language agents with
+          <strong>L-TreeSim</strong>, a procedural model that represents each observed tree as a parametric axial tree
+          encoding organ topology, geometry, and lifespans. Three agents parse the row layout and initialize each axial
+          tree for refinement, assemble the background, and tune the materials and lighting. From each reconstructed
+          axial tree, L-TreeSim compiles both the visual mesh and a sag-free articulated physics asset governed by
+          Euler-Bernoulli beam theory, while evolving the same structure from dormancy to harvest. On the benchmark
+          orchard video, ARGO substantially outperforms state-of-the-art real-to-sim baselines in layout localization
+          and 3D geometry recovery.
+        </p>
+      </section>
+
+      <section class="results-section section-wrap" id="reconstructions" aria-labelledby="reconstruction-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Reconstruction</p>
+            <h2 id="reconstruction-title">Reconstruction comparisons</h2>
+          </div>
+          <p>
+            Each method rendered by its own renderer from a viewpoint off the camera path. Click a picture to enlarge it.
+          </p>
+        </div>
+        <p class="experiment-description">
+          We compare ARGO with three real-to-sim pipelines that reconstruct a scene from video, Vid2Sim,
+          Re³Sim, and SimRecon, on two commercial apple orchards recorded in the dormant season (Orchard-sunny
+          and Orchard-snow) and one simulated orchard (Orchard-sim) with ground truth for every tree.
+        </p>
+        <div class="gallery-browser">
+          <div class="gallery-toolbar">
+            <div id="gallery-datasets" class="segmented" role="group" aria-label="Dataset"></div>
+            <div id="gallery-views" class="segmented" role="group" aria-label="View"></div>
+          </div>
+          <div class="scene-controls">
+            <div class="select-field">
+              <label for="scene-select">Row</label><select id="scene-select" aria-label="Choose a row"></select>
+            </div>
+            <p class="scene-facts" id="scene-facts"></p>
+            <div class="scene-pagination">
+              <button id="scene-prev" class="icon-button" aria-label="Previous row">←</button
+              ><span id="scene-count" aria-live="polite"></span
+              ><button id="scene-next" class="icon-button" aria-label="Next row">→</button>
+            </div>
+          </div>
+          <div id="comparison-grid" class="comparison-grid" aria-live="polite">
+            <p class="loading">Loading reconstruction comparisons…</p>
+          </div>
+          <p id="gallery-note" class="protocol-note"></p>
+          <div class="thumbnail-heading"><span>Row selection</span><span id="gallery-total"></span></div>
+          <div class="scene-thumbnails" id="scene-thumbnails" aria-label="Row thumbnails"></div>
+        </div>
+
+        <div class="metric-comparison-toolbar">
+          <h3>Reconstruction metrics on Orchard-sim</h3>
+          <div class="metric-baseline-control">
+            <label for="metric-baseline">ARGO vs.</label>
+            <select id="metric-baseline" aria-label="Choose the baseline of the metric cards">
+              <option value="re3sim" selected>Re³Sim</option>
+              <option value="vid2sim">Vid2Sim</option>
+              <option value="simrecon">SimRecon</option>
+            </select>
+          </div>
+        </div>
+        <div class="metric-grid" aria-label="Reconstruction results" aria-live="polite" aria-atomic="true">
+          <article class="metric-card">
+            <span class="metric-label">Per-tree geometry <span>Chamfer distance ↓</span></span>
+            <div class="metric-value"><span data-argo="tree.cd">2.42</span><span class="unit"> cm</span> <small data-baseline="tree.cd" data-unit=" cm">vs. 7.45 cm</small></div>
+            <p>Mean over the 30 trees, each against its ground-truth mesh.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Per-tree geometry <span>F1@5 cm ↑</span></span>
+            <div class="metric-value"><span data-argo="tree.f1_5">0.926</span> <small data-baseline="tree.f1_5">vs. 0.583</small></div>
+            <p>Precision and recall of the tree surface within 5 cm.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Row layout <span>OSPA@5 ↓</span></span>
+            <div class="metric-value"><span data-argo="layout.ospa5">3.63</span><span class="unit"> cm</span> <small data-baseline="layout.ospa5" data-unit=" cm">vs. 4.31 cm</small></div>
+            <p>Position error of trees and posts, including unmatched ones.</p>
+          </article>
+        </div>
+        <p class="metric-note">
+          ARGO vs. <span id="metric-baseline-name">Re³Sim</span> on Orchard-sim (30 trees, 4 posts).
+        </p>
+        <details class="results-details">
+          <summary>All methods and metrics <span aria-hidden="true">↓</span></summary>
+          <div id="results-tables" class="results-tables"></div>
+        </details>
+      </section>
+
+      <section class="ltreesim-section" id="ltreesim" aria-labelledby="ltreesim-title">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / L-TreeSim</p>
+              <h2 id="ltreesim-title">Physics and growth</h2>
+            </div>
+            <p>
+              Every reconstructed tree is one parametric axial tree. L-TreeSim compiles it into a mesh and an articulated
+              physics asset, and grows the same structure from dormancy to harvest.
+            </p>
+          </div>
+          <div class="lts-browser" id="lts-browser">
+            <div class="robot-toolbar">
+              <div class="segmented" role="group" aria-label="L-TreeSim operator" id="lts-kinds">
+                <button data-kind="physics" class="active" aria-pressed="true">Physics</button
+                ><button data-kind="growth" aria-pressed="false">Growth</button>
+              </div>
+              <div class="select-field">
+                <label for="lts-select">Example</label><select id="lts-select"></select>
+              </div>
+            </div>
+            <div class="episode-heading">
+              <div>
+                <h3 id="lts-title"></h3>
+                <p id="lts-description"></p>
+              </div>
+              <div class="playback-actions" id="lts-actions">
+                <button class="button primary small" id="lts-play" type="button">▶ Play</button
+                ><button class="button secondary small" id="lts-restart" type="button">↺ Restart</button>
+              </div>
+            </div>
+            <div id="lts-stage" class="lts-stage"></div>
+            <p class="protocol-note" id="lts-note"></p>
+            <div class="episode-thumbnails" id="lts-thumbnails" aria-label="Examples"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="method-section section-wrap" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Method</p>
+            <h2 id="method-title">Method overview</h2>
+          </div>
+        </div>
+        <p class="method-summary">
+          ARGO first recovers a point cloud from the video frames. Agents then parse the foreground of the
+          point cloud and build the trees, the background, and the appearance, while differentiable
+          optimization fits every tree to the frames. Each tree is kept as one parametric axial tree in
+          L-TreeSim, from which the same tree can then be simulated with physics and grown through the season
+          following biological rules.
+        </p>
+        <figure class="pipeline-figure">
+          <button
+            class="zoomable"
+            type="button"
+            data-zoom="assets/method/pipeline.jpg"
+            data-caption="Overview of ARGO"
+            aria-label="Enlarge the overview of ARGO"
+          >
+            <img
+              src="assets/method/pipeline.jpg"
+              width="2600"
+              height="1453"
+              loading="lazy"
+              alt="Overview of ARGO: 3D reconstruction of a point cloud from the video frames, the agents that parse the foreground, refine the trees, build the background and tune materials and lighting, and L-TreeSim, which turns each parametric axial tree into a mesh, a physics asset and its grown stages."
+            />
+          </button>
+        </figure>
+      </section>
+
+      <section class="bibtex-section section-wrap" id="bibtex" aria-labelledby="bibtex-title">
+        <div class="bibtex-heading">
+          <h2 id="bibtex-title">BibTeX</h2>
+          <button id="bibtex-copy" class="button secondary small" type="button">Copy</button>
+        </div>
+        <pre class="bibtex-block"><code id="bibtex-code">@article{du2026argo,
+  title   = {ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos},
+  author  = {Du, Ruiming and Lin, Yiyuan and Luo, Rundong and Dai, Yuekun and
+             Sheng, Kaiwen and Qiu, Tian and Jin, Daoyuan and Jiang, Yu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      </section>
+
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Enlarged picture">
+      <div class="lightbox-heading">
+        <p id="lightbox-caption"></p>
+        <button id="lightbox-close" type="button" aria-label="Close" autofocus>×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button id="lightbox-prev" class="lightbox-nav" type="button" aria-label="Previous picture">←</button>
+        <img id="lightbox-image" alt="" />
+        <button id="lightbox-next" class="lightbox-nav" type="button" aria-label="Next picture">→</button>
+      </div>
+    </dialog>
+
+    <dialog id="model-dialog" class="model-dialog" aria-labelledby="model-dialog-title">
+      <div class="lightbox-heading">
+        <div><p class="eyebrow" id="model-eyebrow"></p><h2 id="model-dialog-title">Explore in 3D</h2></div>
+        <button id="model-close" type="button" aria-label="Close 3D viewer">×</button>
+      </div>
+      <div class="model-toolbar">
+        <div id="model-stages" class="segmented" role="group" aria-label="Model shown"></div>
+        <div id="model-trees" class="segmented" role="group" aria-label="Tree" hidden></div>
+      </div>
+      <div id="model-stage" class="model-stage"><p class="loading" id="model-status">Loading…</p></div>
+      <p class="model-readout" id="model-readout" aria-live="polite"></p>
+      <p class="model-note" id="model-note"></p>
+    </dialog>
+
+    <footer class="section-wrap">
+      <a class="wordmark" href="#"><img src="assets/icon.svg" width="22" height="22" alt="" />ARGO<span class="wordmark-dot">.</span></a>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+    <noscript
+      ><p class="noscript-notice">
+        Enable JavaScript to browse the reconstruction comparisons, the stage slider, and the growth and physics
+        recordings.
+      </p></noscript
+    >
+  </body>
+</html>
