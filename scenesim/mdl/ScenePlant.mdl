@@ -1,0 +1,160 @@
+/*
+ * Leaf and fruit shaders for the generated plants. Both read the organ's flat displayColor and add procedural detail:
+ * veins and mottling on the blade, and stripes, mottles, lenticels and a waxy coat on the apple skin. The detail is
+ * noise in world space, so no two fruit are alike. Both are OmniPBR instances (OmniPBR_ClearCoat for the fruit) lit
+ * from the sky dome. The leaves are opaque. Loaded by scenesim.scene_builder.
+ */
+mdl 1.7;
+
+import ::math::*;
+import ::state::*;
+import ::base::*;
+import ::scene::*;
+import ::anno::*;
+import ::OmniPBR::*;
+import ::OmniPBR_ClearCoat::*;
+
+// World-space position and normal: the pattern is anchored in the world, so every organ gets its own.
+float3 world_position()
+{
+    return state::transform_point(state::coordinate_internal, state::coordinate_world, state::position());
+}
+
+float3 world_normal()
+{
+    return math::normalize(state::transform_normal(state::coordinate_internal, state::coordinate_world, state::normal()));
+}
+
+// Perlin noise in [0, 1] at ``p`` with feature size ``size`` (metres).
+float noise3(float3 p, uniform float size, uniform int levels)
+{
+    return base::perlin_noise_texture(
+        uvw: base::texture_coordinate_info(p, float3(1.0, 0.0, 0.0), float3(0.0, 1.0, 0.0)),
+        color1: color(0.0),
+        color2: color(1.0),
+        size: size,
+        noise_levels: levels).mono;
+}
+
+export material SceneLeaf(
+    color base_color = color(0.14, 0.36, 0.10)
+        [[ anno::display_name("Base colour"), anno::description("Used when the mesh has no displayColor") ]],
+    uniform bool use_display_color = true
+        [[ anno::display_name("Take the colour from displayColor") ]],
+    float albedo_gain = 1.0
+        [[ anno::display_name("Albedo gain"), anno::description("Scales the colour") ]],
+    color leaf_tint = color(1.0, 0.92, 0.7)
+        [[ anno::display_name("Leaf tint"), anno::description("Multiplies the looked-up colour: pulls the generator's cool greens toward olive") ]],
+    float roughness = 0.55
+        [[ anno::display_name("Specular roughness"), anno::hard_range(0.0, 1.0) ]],
+    float specular = 0.45
+        [[ anno::display_name("Specular level"), anno::hard_range(0.0, 1.0),
+           anno::description("OmniPBR specular level: 0.5 is a 4% dielectric") ]],
+    float vein_strength = 0.30
+        [[ anno::display_name("Vein strength"), anno::hard_range(0.0, 1.0) ]],
+    float mottle_strength = 0.30
+        [[ anno::display_name("Mottle strength"), anno::hard_range(0.0, 1.0) ]],
+    uniform float mottle_size = 0.02
+        [[ anno::display_name("Mottle size (m)") ]],
+    uniform int debug_view = 0
+        [[ anno::display_name("Debug view"), anno::description("0 shaded, 1 mottle, 2 raw displayColor, 3 uv") ]]
+)
+[[ anno::display_name("Scene leaf") ]]
+= let {
+    color leaf_color = (use_display_color ? scene::data_lookup_color("displayColor", base_color) : base_color) * leaf_tint;
+    float3 uv = state::texture_coordinate(0);
+    float3 p = world_position();
+
+    // Brightness and hue mottling across the blade.
+    float m = noise3(p, mottle_size, 2);
+    float m2 = noise3(p + float3(3.1, 7.7, 1.3), mottle_size * 0.35, 1);
+    float shade = 1.0 + mottle_strength * (1.6 * (m - 0.5) + 0.6 * (m2 - 0.5));
+    color mottled = leaf_color * (shade * albedo_gain);
+
+    // Midrib along the blade (v) at u = 0.5, side veins fanning off it.
+    float du = math::abs(uv.x - 0.5);
+    float midrib = 1.0 - math::smoothstep(0.0, 0.035, du);
+    float lateral = math::pow(0.5 + 0.5 * math::sin((uv.y * 8.0 + du * 7.0) * 6.2831853), 14.0)
+                    * (1.0 - math::smoothstep(0.30, 0.49, du));
+    float vein = math::max(midrib, 0.55 * lateral);
+    color vein_color = leaf_color * (1.15 * albedo_gain) + color(0.025, 0.035, 0.005);
+    color blade = math::lerp(mottled, vein_color, vein * vein_strength);
+
+    float r = math::clamp(roughness + 0.20 * (m - 0.5) + 0.25 * vein * vein_strength, 0.08, 1.0);
+
+    color debug_color = debug_view == 1 ? color(m) : (debug_view == 2 ? leaf_color : color(uv.x, uv.y, 0.0));
+} in ::OmniPBR::OmniPBR(
+    diffuse_color_constant: debug_view == 0 ? blade : debug_color,
+    reflection_roughness_constant: debug_view == 0 ? r : 1.0,
+    specular_level: debug_view == 0 ? specular : 0.0,
+    metallic_constant: 0.0
+);
+
+export material SceneFruit(
+    color base_color = color(0.60, 0.05, 0.04)
+        [[ anno::display_name("Skin colour"), anno::description("Used when the prim has no displayColor") ]],
+    uniform bool use_display_color = true
+        [[ anno::display_name("Take the colour from displayColor") ]],
+    color ground_color = color(0.45, 0.38, 0.06)
+        [[ anno::display_name("Ground colour"), anno::description("The yellow-green under-colour of the skin") ]],
+    float ground_amount = 0.08
+        [[ anno::display_name("Ground colour amount"), anno::hard_range(0.0, 1.0) ]],
+    uniform bool stripes = true
+        [[ anno::display_name("Stripes"), anno::description("Red stripes from stem to calyx, about the world z axis") ]],
+    float stripe_frequency = 20.0
+        [[ anno::display_name("Stripe frequency") ]],
+    float stripe_strength = 0.4
+        [[ anno::display_name("Stripe strength"), anno::hard_range(0.0, 1.0) ]],
+    float speckle_strength = 0.2
+        [[ anno::display_name("Lenticel strength"), anno::hard_range(0.0, 1.0) ]],
+    uniform float speckle_size = 0.0012
+        [[ anno::display_name("Lenticel size (m)") ]],
+    float roughness = 0.4
+        [[ anno::display_name("Specular roughness"), anno::hard_range(0.0, 1.0) ]],
+    float specular = 0.5
+        [[ anno::display_name("Specular level"), anno::hard_range(0.0, 1.0) ]],
+    float coat = 0.2
+        [[ anno::display_name("Wax coat weight"), anno::hard_range(0.0, 1.0) ]],
+    float coat_roughness = 0.2
+        [[ anno::display_name("Wax coat roughness"), anno::hard_range(0.0, 1.0) ]],
+    uniform int debug_view = 0
+        [[ anno::display_name("Debug view"), anno::description("0 shaded, 1 world normal, 2 raw displayColor, 3 ground exposure") ]]
+)
+[[ anno::display_name("Scene fruit") ]]
+= let {
+    color skin_color = use_display_color ? scene::data_lookup_color("displayColor", base_color) : base_color;
+    float3 p = world_position();
+    float3 n = world_normal();
+
+    // Where the under-colour shows: broad mottles, then stripes converging
+    // on the stem and calyx.
+    float mottle = noise3(p, 0.02, 2);
+    float wobble = 5.0 * noise3(p * 3.0 + float3(11.0, 5.0, 2.0), 0.03, 1);
+    float band = 0.5 + 0.5 * math::sin(math::atan2(n.y, n.x) * stripe_frequency + wobble);
+    // Stripes only in patches: a broad mask breaks the bands up.
+    float stripe_mask = math::smoothstep(0.35, 0.65, noise3(p + float3(2.0, 9.0, 4.0), 0.015, 1));
+    float stripe = stripes ? math::lerp(0.5, math::smoothstep(0.3, 0.8, band), stripe_mask) : 0.5;
+    float expose = math::clamp(
+        ground_amount * (0.3 + 1.4 * mottle) * (1.0 + stripe_strength * (0.6 - 1.2 * stripe)), 0.0, 1.0);
+    color striped = math::lerp(skin_color, ground_color, expose);
+
+    // Lenticels: small pale dots, a little rougher than the wax around them.
+    float dots = math::smoothstep(0.60, 0.70, noise3(p + float3(0.5, 0.25, 0.75), speckle_size, 1));
+    color speckled = math::lerp(striped, striped * 1.5 + color(0.12, 0.10, 0.06), dots * speckle_strength);
+
+    // Stem cavity shading at the top pole.
+    float cavity = math::smoothstep(0.80, 0.98, n.z);
+    color skin = math::lerp(speckled, speckled * 0.7 + ground_color * 0.1, cavity);
+
+    float r = math::clamp(roughness + 0.35 * dots * speckle_strength, 0.04, 1.0);
+
+    color debug_color = debug_view == 1 ? color(n * 0.5 + 0.5) : (debug_view == 2 ? skin_color : color(expose));
+} in ::OmniPBR_ClearCoat::OmniPBR_ClearCoat(
+    diffuse_color_constant: debug_view == 0 ? skin : debug_color,
+    reflection_roughness_constant: debug_view == 0 ? r : 1.0,
+    specular_level: debug_view == 0 ? specular : 0.0,
+    metallic_constant: 0.0,
+    clearcoat_weight: debug_view == 0 ? coat : 0.0,
+    clearcoat_reflection_roughness: coat_roughness,
+    clearcoat_ior: 1.5
+);

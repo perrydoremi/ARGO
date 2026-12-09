@@ -1,0 +1,4 @@
+{
+  "count": 2,                       // 2 physics trees (tree_articulated.usd), trunk and branches only
+  "articulated": {"enabled": true}
+}

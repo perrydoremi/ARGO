@@ -1,0 +1,6 @@
+{
+  "count": 2,                       // 2 physics trees with leaves (visuals) and apples (mass and drag)
+  "articulated": {"enabled": true}, // apples hang on breakable stems by default. "fruits": {"physics": {"detachable": false}} fixes them to the branch
+  "leaves": {"show": true},
+  "fruits": {"grow": true}
+}

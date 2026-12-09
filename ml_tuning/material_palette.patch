@@ -1,0 +1,35 @@
+diff --git a/concept/args.py b/concept/args.py
+index 352a616..ead2d75 100644
+--- a/concept/args.py
++++ b/concept/args.py
+@@ -13,7 +13,7 @@ def get_argparse_defaults(parser):
+ def parse_args(return_defaults=False):
+     parser = ArgumentParser()
+ 
+-    parser.add_argument('--pretrained_model_name_or_path', type=str, default='runwayml/stable-diffusion-v1-5',
++    parser.add_argument('--pretrained_model_name_or_path', type=str, default='stable-diffusion-v1-5/stable-diffusion-v1-5',
+         help='Path to pretrained model or model identifier from huggingface.co/models.')
+ 
+     parser.add_argument('--revision', type=str, default=None, required=False,
+diff --git a/concept/infer.py b/concept/infer.py
+index 68484a6..0a347af 100644
+--- a/concept/infer.py
++++ b/concept/infer.py
+@@ -99,7 +99,7 @@ def get_vanilla_sd_pipeline(device='cuda'):
+     from diffusers import StableDiffusionPipeline
+ 
+     pipe = StableDiffusionPipeline.from_pretrained(
+-        "runwayml/stable-diffusion-v1-5",
++        "stable-diffusion-v1-5/stable-diffusion-v1-5",
+         revision="fp16",
+         torch_dtype=torch.float16,
+         local_files_only=True,
+@@ -116,7 +116,7 @@ def main(args):
+ 
+         token = 'azertyuiop'
+         print(f'loading LoRA with token {token}')
+-        pipe = get_lora_sd_pipeline(ckpt_dir=Path(args.path))
++        pipe = get_lora_sd_pipeline(ckpt_dir=Path(args.path), base_model_name_or_path="stable-diffusion-v1-5/stable-diffusion-v1-5")
+     else:
+         token = args.token
+         pipe = get_vanilla_sd_pipeline()

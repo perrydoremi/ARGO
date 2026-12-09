@@ -1,0 +1,15 @@
+{
+  "isaac": {
+    "host": "127.0.0.1",
+    "port": 8766,
+    "connect_timeout_s": 15,
+    "request_timeout_s": 900
+  },
+  "paths": {
+    "assets_root": "asset/usd"
+  },
+  "physics": {
+    "sim_steps": 120,
+    "translation_threshold_m": 0.2
+  }
+}

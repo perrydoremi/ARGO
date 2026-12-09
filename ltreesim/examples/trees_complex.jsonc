@@ -1,0 +1,13 @@
+{
+  "count": 2,
+  "articulated": {"enabled": true},
+  "tree": {                              // only the tree settings that differ from the defaults
+    "child_levels": 2,                   // children and grandchildren. The three lists below have one entry per level
+    "branches_per_tree": [30, 45],
+    "child_branch_prob": [0.8, 0.6],
+    "child_radius_scale": [[0.5, 0.7], [0.5, 0.8]],
+    "child_length_scale": [[0.3, 0.5], [0.5, 0.8]]
+  },
+  "leaves": {"show": true},
+  "fruits": {"grow": true}
+}

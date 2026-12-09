@@ -1,0 +1,42 @@
+# The image sequences to build scenes from, one [name] block each. Add your own, then run:
+#     python -m argo.cli all --input <name>
+#
+#   input    folder of the frames (frame_00001.png, frame_00002.png, ...), relative to this file or an absolute path
+#   output   name of its reconstruction (optional, default: the block name)
+#   post_height_m     height of the trellis posts above ground, the metric reference (optional, default 2.45)
+#   scale_m_per_unit  metres per reconstruction unit, when the capture has no posts to measure (optional)
+#
+# The results of an input go to outputs/<name>/. Use another file with ARGO_INPUTS=/path/to/inputs.toml.
+
+[o-sunny_row1]
+input = "data/orchard/o-sunny/row1"
+output = "o-sunny_row1"
+
+[o-sunny_row2]
+input = "data/orchard/o-sunny/row2"
+output = "o-sunny_row2"
+
+[o-sunny_row3]
+input = "data/orchard/o-sunny/row3"
+output = "o-sunny_row3"
+
+[o-snow_row1]
+input = "data/orchard/o-snow/row1"
+output = "o-snow_row1"
+
+[o-snow_row2]
+input = "data/orchard/o-snow/row2"
+output = "o-snow_row2"
+
+[o-snow_row3]
+input = "data/orchard/o-snow/row3"
+output = "o-snow_row3"
+
+# [my_input]
+# input = "/path/to/my/frames"
+# post_height_m = 2.45          # or: scale_m_per_unit = 2.9 when there are no posts
+
+# The simulated row with per-frame and per-tree ground truth (row1/ground_truth/). Its posts are 2.45 m tall, the default.
+[o-sim_row1]
+input = "data/orchard/o-sim/row1"
+output = "o-sim_row1"

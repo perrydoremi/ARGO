@@ -1,0 +1,144 @@
+{
+  "count": 3,                                     // number of trees to generate. Tree k always uses seed k, so a rerun gives the same trees
+  "tree": {                                       // trunk and branches. Hashed into the cohort id, so any change here generates new trees
+    // shape
+    "mature_height_m": 3.1,                       // tree height [m]. The generated mesh and skeleton are scaled to it (1.2-4.5 is sensible)
+    "child_levels": 1,                            // levels of child branches below the primaries: 0 = none, 1 = children, 2 = children and grandchildren. The per-level lists get one entry per level
+    "branches_per_tree": [15, 30],                // branch attachment points along the trunk [min, max]. Overlapping branches are removed, so fewer remain
+    "branch_length_scale": [1.5, 1.8],            // multiplier on branch length [min, max], drawn once per tree
+    "child_branch_prob": [0.7],                   // per level: probability that a candidate child branch is attached
+    "child_radius_scale": [[0.5, 0.7]],           // per level: child branch radius as a fraction of its parent's [min, max]
+    "child_length_scale": [[0.3, 0.5]],           // per level: child branch length as a fraction of its parent's [min, max]
+    // how the 24 scanned trees are blended into new ones, rarely tuned
+    "candidate_branches": 60,                     // candidate branches blended per tree. The attachment points draw from them
+    "blend_pool_size": 5,                         // scanned branches closest in height that are considered for each candidate
+    "blend_count": 2,                             // of those, how many are blended into the candidate (the one to tune)
+    "radius_offset_range_m": [-0.003, 0.001],     // random offset added to each blended branch radius [min, max m]
+    "branch_tip_radius_m": [0.001, 0.004],        // branch tip radius [min, max m]. Each branch tapers to a value drawn from this range
+    "trunks_blended": 3,                          // scanned trunks blended into each generated trunk
+    "trunk_tip_radius_m": [0.001, 0.004],         // trunk tip radius [min, max m]
+    "collision_retries": 2,                       // attempts to rotate a new branch away from collisions before giving up
+    "attach_pool_size": 10,                       // child branch templates: pick at random among this many siblings least aligned with the parent
+    "child_start_index_range": [30, 60]           // where along the parent a child may start, as an index range into its 100 centerline points
+  },
+  "leaves": {                                     // the leaves, a visual built from the tree's buds
+    "show": false,                                // draw the leaves (applied in place). A tree without buds shows none
+    "placement": {                                // the buds the tree carries. Hashed into the cohort id like the tree
+      "buds_per_cm": [0.3, 0.2, 0.1],             // buds per cm of branch on branch levels 1, 2, 3+, spaced evenly (0 = no buds, so no leaves)
+      "start_fraction": 0.1,                      // buds start at this fraction of the branch length (0 = base)
+      "end_fraction": 0.95,                       // buds stop at this fraction of the branch length (1 = tip)
+      "per_bud": 2.5,                             // leaves grown at each bud: 1 = one leaf per bud, 2.5 = two or three leaves spread along the twig
+      "rosette_prob": 0.35,                       // chance that a bud grows a rosette (a tight cluster of leaves) instead of single leaves
+      "per_rosette": [3, 5],                      // leaves per rosette [min, max]
+      "rosette_at_fruits": true                   // always grow a rosette at the bud nearest each apple
+    },
+    "appearance": {                               // how each leaf looks. Applied in place without regeneration
+      "blade_length_m": [0.09, 0.075, 0.06],      // blade length [m] on branch levels 1, 2, 3+
+      "size_variation": 0.15,                     // random size variation per leaf, as a fraction (0.15 = +-15 %)
+      "aspect": 0.55,                             // blade width as a fraction of its length
+      "petiole_to_blade_length": 0.3,             // petiole (leaf stalk) length as a fraction of blade length
+      "petiole_width_m": 0.0015,                  // petiole thickness [m]
+      "petiole_angle_deg": [35.0, 60.0],          // angle between the petiole and the twig [min, max deg]
+      "spiral_angle_deg": 137.5,                  // rotation around the twig from one leaf to the next [deg]. 137.5 = the natural spiral
+      "spiral_angle_variation_deg": 20.0,         // random variation of that rotation [deg]
+      "droop_deg": [10.0, 45.0],                  // how far the blade hangs below the petiole line [min, max deg]
+      "twist_deg": 25.0,                          // random roll of the blade about its midrib, up to this [deg]
+      "fold_deg": 20.0,                           // V-fold of the blade along its midrib [deg]
+      "tip_curl_fraction": 0.08,                  // downward curl of the blade tip, as a fraction of blade length
+      "rosette_leaf_scale": 0.85,                 // size of rosette leaves relative to single leaves
+      "color_hsv": [0.31, 0.72, 0.36],            // base leaf colour as [hue, saturation, value], each 0-1
+      "hue_variation": 0.03,                      // random hue variation per leaf (0-1 scale)
+      "saturation_variation": 0.1,                // random saturation variation per leaf
+      "brightness_variation": 0.08,               // random brightness variation per leaf
+      "pale_leaf_fraction": 0.08,                 // share of leaves drawn pale and yellowish, like young or ageing leaves
+      "petiole_color": [0.36, 0.4, 0.14],         // petiole colour as RGB, each 0-1
+      "blade_segments": 5,                        // mesh segments along the blade. More = smoother curl and fold
+      "double_sided": true,                       // render both faces of the blade
+      "twig_clearance_m": 0.001                   // smallest gap kept between a blade and its twig [m]. The droop is reduced until the blade clears it
+    }
+  },
+  "fruits": {                                     // the apples, the bud -> flower -> fruit organs of the tree
+    "grow": false,                                // grow apples at all (hashed into the cohort id)
+    "placement": {                                // where apples grow. Hashed into the cohort id like the tree
+      "per_cm": [0.05, 0.03, 0.0],                // apples per cm of branch on branch levels 1, 2, 3+ (0.05 = one apple per 20 cm)
+      "start_fraction": 0.2,                      // apples start at this fraction of the branch length (0 = base)
+      "end_fraction": 0.8,                        // apples stop at this fraction of the branch length (1 = tip)
+      "spacing_variation": 0.3,                   // randomness of the spacing between apples: 0 = even, 1 = fully random
+      "per_cluster": [1, 2],                      // apples hanging at one attachment point [min, max]. [1, 1] = no clusters
+      "cluster_spread_m": 0.02,                   // gap between the apples of a cluster [m]. They hang next to each other along the branch
+      "collision_retries": 3                      // moves tried for an apple that overlaps a branch or another apple before it is dropped
+    },
+    "appearance": {                               // how each apple looks. The sizes are organ geometry (hashed into the cohort id) and the colour is applied in place
+      "radius_m": [0.04, 0.035, 0.03],            // apple radius [m] on branch levels 1, 2, 3+
+      "radius_variation": 0.05,                   // random radius variation per apple, as a fraction (0.05 = +-5 %)
+      "stem_length_m": 0.03,                      // stem length: the gap between the bark and the top of the apple [m]
+      "stem_radius_m": 0.0015,                    // stem thickness [m]
+      "color": [0.85, 0.08, 0.08]                 // apple colour as RGB, each 0-1
+    },
+    "physics": {                                  // the apples on the physics tree (articulated): how they hang on and load their branch links. Rebuilt in place
+      "detachable": true,                         // true = each apple hangs as a rigid body on a stem that breaks, so it swings and can fall. false = apples are fixed to their branch and only add mass
+      "stem_break_force_n": 15.0,                 // retention force of a detachable apple's stem [N]. Real apples detach at 10-20 N. The wind driver breaks the stem once the stem force stays above it for stem_break_hold_s
+      "stem_break_hold_s": 0.1,                   // how long the stem force must exceed the retention force before the stem breaks [s]. A one-step spike (gust, contact) does not break it
+      "stem_snap_force_ratio": 3.0,               // PhysX's own one-step breakForce = this x the retention force (a hard yank). 0 = no native breaking
+      "stem_stiffness_nm_per_rad": 0.02,          // spring stiffness of the detachable stem joint [N m/rad]
+      "stem_damping_nm_s_per_rad": 0.002,         // damping of the detachable stem joint [N m s/rad]
+      "density_kg_m3": 820.0,                     // apple density [kg/m^3]. About 820, so a 3.5 cm apple weighs about 150 g
+      "radius_scale": 1.0,                        // multiplies the apple radius used for mass, drag and collision, relative to the drawn radius
+      "min_radius_m": 0.01,                       // smallest apple collider radius [m]
+      "rest_overlap_margin_m": 0.002              // an apple this close to a branch capsule at rest has that contact disabled [m]
+    }
+  },
+  "assets": {                                     // USD files drawn at the organs instead of the procedural shapes. Applied in place (null = procedural)
+    "apple": null,                                // referenced once per fruit: Z up, metres, the stem at the top. Scaled to the fruit's diameter
+    "flower": null,                               // referenced once per flower with petals: Z up, metres, the head above the origin
+    "flower_width_m": 0.04,                       // the open flower's width [m] (an apple flower is 3-5 cm across)
+    "flower_bud_scale": 0.45,                     // the closed cluster (until bud_break + 0.6) is drawn this much smaller
+    "bark": null,                                 // a seamless sRGB image wrapped around every trunk and branch (width around, height along)
+    "bark_tile_m": 0.25                           // the image's width in metres around the branch
+  },
+  "articulated": {                                // the physics tree (tree_articulated.usd) per variant. Rebuilt in place when this block changes
+    "enabled": false,                             // build the physics tree for every variant. Its apples hang on it with their physics block and its leaves ride on the links as visuals
+    "max_links": 240,                             // max rigid links per tree. Branches are cut coarser to fit (PhysX CPU crashes above ~250). null = unlimited
+    "mesh_visuals": true,                         // cut tree.usd into one mesh piece per link, so the real bark and leaves move with the links
+    "show_colliders": false,                      // keep the capsule colliders visible in the scene
+    "material": {                                 // the joint model, then the wood and contact constants
+      "stiffness_model": "half_link",             // joint spring model: "half_link" integrates the tapered beam over the adjoining half-links, "full_link" = E I / L per link
+      "mass_model": "frustum",                    // link mass: "frustum" integrates the tapered radius profile, "cylinder" uses the mean radius
+      "gravity_compensation": true,               // set joint rest angles so the bare tree holds its generated shape under gravity instead of sagging (wood only: apples bend the branches)
+      "organ_mass_model": "mass",                 // how fixed apples enter their link's mass: "mass" = total mass only (stable), "com" = plus centre of mass, "explicit" = plus inertia (blows up in PhysX)
+      "youngs_modulus_pa": 7000000000.0,          // wood stiffness, Young's modulus [Pa]. Green apple wood is about 7e9
+      "wood_density_kg_m3": 850.0,                // wood density [kg/m^3]
+      "rupture_stress_pa": 50000000.0,            // wood breaking stress [Pa]. Sets each joint's rupture angle for the rupture flag (rupture_warn_ratio) and the wind driver's --branch-break rule
+      "min_stiffness_radius_m": 0.0,              // thinnest radius used in the joint stiffness integral [m]. 0 = the real radius
+      "drive_damping_time_s": 0.0,                // joint drive damping as a time constant, Kd = drive_damping_time_s x Kp [s]. Keep 0 in PhysX because any value inflates the sag
+      "min_mass_radius_m": 0.004,                 // thinnest radius used for the mass and inertia of twigs [m]. Thinner twigs are massed as this
+      "min_collision_radius_m": 0.0025,           // thinnest capsule collider radius [m]
+      "static_friction": 0.6,                     // friction of a resting contact between capsules
+      "dynamic_friction": 0.5,                    // friction of a sliding contact between capsules
+      "restitution": 0.05                         // bounciness of capsule contacts: 0 = none, 1 = fully elastic
+    },
+    "segmentation": {                             // how finely the trunk and branches are cut into rigid links. Levels 2 and deeper use coarser built-in rules
+      "trunk_max_link_len_m": 0.3,                // longest trunk link [m]
+      "trunk_min_links": 8,                       // fewest links on the trunk
+      "trunk_max_links": 12,                      // most links on the trunk
+      "branch_max_link_len_m": 0.15,              // longest link on a primary branch [m]
+      "branch_min_links": 3,                      // fewest links per primary branch
+      "branch_max_links": 8                       // most links per primary branch
+    },
+    "solver": {                                   // PhysX solver and damping settings
+      "position_iterations": 32,                  // PhysX position solver passes per step. More = stiffer and more accurate joints
+      "velocity_iterations": 4,                   // PhysX velocity solver passes per step
+      "max_depenetration_velocity": 1.0,          // fastest speed at which overlapping bodies are pushed apart [m/s]
+      "contact_offset_m": 0.005,                  // distance below which two colliders start generating contacts [m]
+      "rest_offset_m": 0.0,                       // distance at which touching colliders come to rest [m]
+      "linear_damping": 1.0,                      // damping of link linear velocity [1/s]. Stands in for air drag and wood losses
+      "angular_damping": 5.0,                     // damping of link angular velocity [1/s]
+      "max_joint_torque_nm": 1000000.0,           // cap on the torque a joint spring can apply [N m]
+      "bend_limit_deg": 45.0,                     // how far a joint may bend away from its rest angle [deg]
+      "min_joint_inertia_kg_m2": 0.0003,          // smallest inertia a bending joint feels [kg m^2]. Keeps gram-scale twigs stable when hit
+      "rupture_warn_ratio": 1.0,                  // flag a joint that its load (wood and apples) bends by this many times its rupture angle sigma_r*l/(E*r): the traced radius cannot carry its load
+      "rest_angle_clamp_deg": 40.0,               // numerical ceiling on the rest angle [deg]. Keep below bend_limit_deg
+      "stability_warn_ratio": 1.0                 // flag a joint whose subtree's gravitational stiffness M*g*h is this many times its spring Kp: an inverted pendulum the spring cannot hold
+    }
+  }
+}

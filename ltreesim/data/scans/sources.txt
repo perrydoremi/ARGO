@@ -1,0 +1,26 @@
+# Scanned Cornell apple trees: file here <- source (block/row/tree)
+
+tree1.json <- G4H_KNX/row1/tree2.json
+tree2.json <- G4H_KNX/row1/tree5.json
+tree3.json <- G4H_KNX/row1/tree11.json
+tree4.json <- G4H_KNX/row1/tree16.json
+tree5.json <- G4H_KNX/row1/tree17.json
+tree6.json <- G4H_KNX/row1/tree20.json
+tree7.json <- G4H_KNX/row1/tree28.json
+tree8.json <- G4H_KNX/row1/tree29.json
+tree9.json <- G4H_KNX/row1/tree41.json
+tree10.json <- G4H_KNX/row1/tree44.json
+tree11.json <- G4H_KNX/row1/tree46.json
+tree12.json <- G4H_KNX/row1/tree47.json
+tree13.json <- G4H_LLC/row13/tree1.json
+tree14.json <- G4H_LLC/row13/tree2.json
+tree15.json <- G4H_LLC/row13/tree3.json
+tree16.json <- G4H_LLC/row13/tree6.json
+tree17.json <- G4H_LLC/row15/tree1.json
+tree18.json <- G4H_LLC/row15/tree2.json
+tree19.json <- G4H_LLC/row15/tree4.json
+tree20.json <- G4H_LLC/row15/tree11.json
+tree21.json <- G4H_LLC/row15/tree14.json
+tree22.json <- G4H_LLC/row15/tree16.json
+tree23.json <- G4H_LLC/row16/tree2.json
+tree24.json <- G4H_LLC/row16/tree7.json

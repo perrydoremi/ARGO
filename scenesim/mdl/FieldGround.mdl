@@ -1,0 +1,58 @@
+/*
+ * The ground material of a scene: a Lambertian base with an albedo and a normal map tiled in metres under an
+ * optional glossy layer. The layer's weight is a plain mix instead of a Fresnel curve, so flat ground keeps its
+ * colour towards the horizon. Loaded by scenesim/scene_compose.py (layer_material).
+ */
+mdl 1.7;
+
+import ::df::*;
+import ::state::*;
+import ::base::*;
+import ::tex::*;
+import ::math::*;
+import ::anno::*;
+
+export material FieldGround(
+    uniform texture_2d albedo = texture_2d()
+        [[ anno::display_name("Albedo map (sRGB)") ]],
+    uniform texture_2d normal_map = texture_2d()
+        [[ anno::display_name("Normal map (tangent space, OpenGL)") ]],
+    color tint = color(1.0)
+        [[ anno::display_name("Tint"), anno::description("Multiplies the albedo: the fitted ground gain") ]],
+    uniform float2 tile = float2(1.0, 1.0)
+        [[ anno::display_name("Albedo repeats per unit of st"), anno::description("1 / the texture's metric size; st is in metres") ]],
+    uniform float2 albedo_offset = float2(0.0, 0.0)
+        [[ anno::display_name("Albedo offset"), anno::description("Added to st * tile: a photograph laid once over a box") ]],
+    uniform float2 normal_tile = float2(1.0, 1.0)
+        [[ anno::display_name("Normal map repeats per unit of st") ]],
+    float specular = 0.0
+        [[ anno::display_name("Glossy weight"), anno::hard_range(0.0, 1.0),
+           anno::description("The share of the surface that reflects the sky (snow, ice, wet soil); 0 is matte") ]],
+    float roughness = 0.8
+        [[ anno::display_name("Glossy roughness"), anno::hard_range(0.0, 1.0) ]],
+    uniform float bump = 1.0
+        [[ anno::display_name("Normal map strength") ]]
+) = let {
+    base::texture_coordinate_info st = base::coordinate_source(coordinate_system: base::texture_coordinate_uvw, texture_space: 0);
+    base::texture_coordinate_info uvw = base::transform_coordinate(
+        transform: base::rotation_translation_scale(translation: float3(albedo_offset.x, albedo_offset.y, 0.0), scaling: float3(tile.x, tile.y, 1.0)),
+        coordinate: st);
+    base::texture_coordinate_info uvw_n = base::transform_coordinate(
+        transform: base::rotation_translation_scale(scaling: float3(normal_tile.x, normal_tile.y, 1.0)),
+        coordinate: st);
+    color base_color = tex::texture_isvalid(albedo)
+        ? base::file_texture(texture: albedo, uvw: uvw, mono_source: base::mono_average).tint * tint
+        : tint;
+    float3 shading_normal = tex::texture_isvalid(normal_map)
+        ? base::tangent_space_normal_texture(texture: normal_map, factor: bump, uvw: uvw_n)
+        : state::normal();
+    float alpha = math::max(roughness * roughness, 0.01);
+} in material(
+    surface: material_surface(
+        scattering: df::weighted_layer(
+            weight: specular,
+            layer: df::microfacet_ggx_smith_bsdf(roughness_u: alpha, roughness_v: alpha, tint: color(1.0)),
+            base: df::diffuse_reflection_bsdf(tint: base_color),
+            normal: shading_normal)),
+    geometry: material_geometry(normal: shading_normal)
+);

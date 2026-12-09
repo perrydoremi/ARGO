@@ -1,0 +1,24 @@
+# what scripts/install.sh builds: the driver env, the backends' envs and checkouts, micromamba and its package cache
+.venv/
+.envs/
+.micromamba/
+.tools/
+third_party/
+/data/
+/data
+outputs/
+__pycache__/
+*.pyc
+*.log
+
+# a GPU kernel dump Isaac Sim leaves in the folder it runs from
+ucode.elf
+
+# scenes packed by tools/export_scene.py
+exported/
+
+# secrets
+.env
+
+# what the generative background agent fetched from Poly Haven
+asset/polyhaven/

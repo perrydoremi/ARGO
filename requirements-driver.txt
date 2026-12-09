@@ -1,0 +1,14 @@
+# The driver environment (Python 3.12) for the whole pipeline, ltreesim, scenesim and the L-TreeSim MCP server.
+# Exact versions as tested. torch is the CUDA 12.1 build. On a GPU that needs a newer CUDA, change the index, the torch
+# pin and the CUDA toolkit of scripts/install.sh together. nvdiffrast is built afterwards against that toolkit.
+--extra-index-url https://download.pytorch.org/whl/cu121
+numpy==2.2.6
+scipy==1.16.3
+opencv-python==4.12.0.88
+pillow==11.3.0
+open3d==0.20.0
+scikit-image==0.25.2
+torch==2.3.1+cu121
+anthropic==2.3.0      # the agents
+usd-core==26.8        # ltreesim and scenesim
+mcp>=1.9,<2           # ltreesim/server.py (the MCP server)

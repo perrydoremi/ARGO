@@ -1,0 +1,20 @@
+{
+  // The growth generator's settings (ltreesim/tools/grow_season.py). Not part of any tree file.
+  "tree_age": 5,                 // the tree's year of growth in MAppleT's Table 1 (Costes et al. 2008), 2 to 6. It rises by 1 every season
+  "target_crop_load": null,      // fruits per tree the crop is thinned to at fruit set. null thins nothing
+  "seed": 0,                     // every random draw is seeded by (seed, organ id, t): the same tree always grows the same way
+  "seasons": 1,                  // seasons to grow: 4 key stages each (dormant, bud_break, bloom, harvest), plus the next dormant
+  "interpolate": 0.1,            // write a derived tree every this much of t between key trees (0 = key trees only)
+  "assets": {                    // USD files drawn at the organs instead of the procedural shapes (paths relative to this file, null = procedural)
+    "apple": null,               // referenced once per fruit: Z up, the stem at the top, scaled to the fruit's diameter
+    "flower": null,              // referenced once per flower with petals: Z up, the head above the origin
+    "flower_width_m": 0.04,      // the open flower's width (an apple flower is 3-5 cm across)
+    "flower_bud_scale": 0.45,    // the closed cluster (until bud_break + 0.6) is drawn this much smaller
+    "bark": null,                // a seamless sRGB image wrapped around every trunk and branch (width around, height along)
+    "bark_tile_m": 0.25          // the image's width in metres around the branch
+  },
+  "calendar": {                  // calendar days of the key stages: the day each file records, the time of petal fall and the days of fruit growth
+    "season_days": [0, 21, 46, 180, 365]   // Geneva, NY, days from late dormancy (~Mar 25): dormant, bud break (BBCH 53), bloom (BBCH 65), harvest (BBCH 87), next dormant (BBCH 00)
+    // Optional "degree_days": {"file": "temps.csv"}, a daily series of the year with the columns tmax_f and tmin_f (F): bud break at 101 and bloom at 439 degree days (base 43 F from Jan 1, Cornell McIntosh tables for Geneva)
+  }
+}
