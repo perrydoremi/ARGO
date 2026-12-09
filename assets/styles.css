@@ -243,17 +243,6 @@ section[id] {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.button.coming-soon {
-  color: var(--muted);
-  background: #f4f6fa;
-  cursor: default;
-  transform: none;
-}
-.coming-soon-label {
-  font-size: 10px;
-  font-weight: 500;
-  white-space: nowrap;
-}
 .primary {
   background: var(--blue-dark);
   color: white;
