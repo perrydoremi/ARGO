@@ -787,7 +787,7 @@
       buttons(primary, TREES.methods.map((x) => [x.id, x.label]), method, (x) => showTree(state.tree, x, true));
       buttons(secondary, TREES.trees.map((k) => [String(k), `Tree ${k}`]), state.tree, (k) => showTree(k, state.method, false));
       readout.textContent = method === "gt"
-        ? `Tree ${tree} of Orchard-sim: the ground-truth mesh that every method is scored against · ${fmtInt(m.triangles)} triangles.`
+        ? `Tree ${tree} ground truth mesh of Orchard-sim · ${fmtInt(m.triangles)} triangles.`
         : `${name} on tree ${tree}: Chamfer distance ${m.cd.toFixed(2)} cm · F1@5 cm ${m.f1_5.toFixed(3)} · F1@1 cm ${m.f1_1.toFixed(3)} · ${fmtInt(m.triangles)} triangles.`;
       load(m, name, sameFrame);
     }
