@@ -637,7 +637,7 @@
       { kind: "growth", id: "orchard", title: "The orchard at four stages", small: "Row 3 · eight rows", thumb: "assets/glide/bloom.jpg", build: buildOrchard,
         description: "The reconstructed row with its trees grown to bud break, bloom, and harvest, seen from one camera move. Drag the divider to compare a stage with the dormant reconstruction." },
       { kind: "growth", id: "second", title: "Pruning and second season", small: "t = 4 → 8", thumb: "assets/growth/second_t7.jpg", build: buildSecond,
-        description: "Left: the remove operation on the dormant tree, grown to bloom and harvest. Right: the tree continued through a second season, in which the shoots of the first season bear buds of their own." },
+        description: "Left: the remove operation on the dormant tree, grown to bloom and harvest. Right: the tree continued through a second season." },
     ];
     const thumbs = $("#lts-thumbnails");
     EXAMPLES.forEach((ex, i) =>
@@ -801,7 +801,7 @@
         state.mode = "stages";
         $("#model-eyebrow").textContent = "L-TreeSim · a tree of Orchard-sunny, row 3";
         $("#model-dialog-title").textContent = "Explore the tree in 3D";
-        $("#model-note").textContent = "Drag to orbit · scroll or pinch to zoom · right-drag or two fingers to pan. Browser lighting differs from the renders.";
+        $("#model-note").textContent = "Drag to orbit, scroll or pinch to zoom, right-drag or two fingers to pan. Browser lighting differs from the renders.";
         if (!dialog.open) dialog.showModal();
         const near = STAGES.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a), STAGES[0]);
         showStage(near.id, false);
@@ -811,7 +811,7 @@
         state.mode = "trees";
         $("#model-eyebrow").textContent = "Orchard-sim · per-tree geometry";
         $("#model-dialog-title").textContent = "Explore single trees in 3D";
-        $("#model-note").textContent = "Drag to orbit · scroll or pinch to zoom. The models are the geometry that the per-tree metrics score: ARGO's tree matched to the ground-truth tree, and for each baseline the crop of its mesh in a cylinder around the tree's base. Trees 5, 15, and 25 of the 30 are chosen by their position in the row.";
+        $("#model-note").textContent = "Drag to orbit, scroll or pinch to zoom.";
         if (!dialog.open) dialog.showModal();
         showTree(state.tree || TREES.trees[1], method, false);
       },
